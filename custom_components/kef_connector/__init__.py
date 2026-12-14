@@ -119,7 +119,7 @@ async def _async_eq_version(
         return None
     try:
         return await client.get_eq_version()
-    except KefApiError, KefProtocolError, KefUnsupportedError:
+    except (KefApiError, KefProtocolError, KefUnsupportedError):
         return None
 
 
@@ -136,7 +136,7 @@ def _async_migrate_registry(
     dev_reg = dr.async_get(hass)
     ent_reg = er.async_get(hass)
     device = dev_reg.async_get_or_create(
-        config_entry_id=entry.entry_id, **device_info(coordinator)
+        config_entry_id=entry.entry_id, **device_info(coordinator).as_dict()
     )
     unique_id = f"{MEDIA_PLAYER_UNIQUE_ID_PREFIX}_{mac}"
     entity_id = ent_reg.async_get_entity_id(MEDIA_PLAYER_DOMAIN, DOMAIN, unique_id)
